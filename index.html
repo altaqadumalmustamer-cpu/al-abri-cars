@@ -31,9 +31,10 @@ body.darkMode .carPhoto{background:#17141e}
 
 
 /* Header day/night control, matching the compact square reference */
-.dayNightHeader{width:58px;height:58px;flex:0 0 58px;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--p);border-radius:0;background:transparent;color:var(--p);font-size:27px;cursor:pointer;transition:background .2s,color .2s}
-.dayNightHeader:hover{background:var(--pale)}
-body.darkMode .dayNightHeader{border-color:#d8b6ec;color:#e7c9f7}
+.dayNightHeader{width:58px;height:58px;flex:0 0 58px;display:inline-flex;align-items:center;justify-content:center;border:2px solid transparent;border-radius:0;background:transparent;color:var(--p);font-size:27px;cursor:pointer;transition:border-color .18s ease,background .18s ease,color .18s ease}
+.dayNightHeader:hover,.dayNightHeader:focus-visible{border-color:var(--p);background:var(--pale);outline:none}
+body.darkMode .dayNightHeader{color:#e7c9f7}
+body.darkMode .dayNightHeader:hover,body.darkMode .dayNightHeader:focus-visible{border-color:#d8b6ec;background:#392747}
 @media(max-width:700px){.dayNightHeader{width:42px;height:42px;flex-basis:42px;font-size:21px}}
 
 /* Admin workspace + customer theme controls */
@@ -162,7 +163,7 @@ let ops=getStore();ops.preparations=ops.preparations||[];const saveOps=()=>local
  saveOps();const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const money=n=>Number(n||0).toLocaleString('en-US',{minimumFractionDigits:3,maximumFractionDigits:3})+' ر.ع';
 function toggleThemePanel(){document.getElementById('themePanel').classList.toggle('open')}
 
-function applyDayNight(){const dark=localStorage.getItem("alabri_display_mode")==="dark";document.body.classList.toggle("darkMode",dark);const b=document.getElementById("dayNightBtn");if(b){b.textContent=dark?"☀️":"☾";b.setAttribute("aria-label",dark?"التبديل إلى الوضع النهاري":"التبديل إلى الوضع الليلي");b.title=dark?"الوضع النهاري":"الوضع الليلي"}}
+function applyDayNight(){const dark=localStorage.getItem("alabri_display_mode")==="dark";document.body.classList.toggle("darkMode",dark);const b=document.getElementById("dayNightBtn");if(b){b.textContent=dark?"☀️":"☼";b.setAttribute("aria-label",dark?"التبديل إلى الوضع النهاري":"التبديل إلى الوضع الليلي");b.title=dark?"الوضع النهاري":"الوضع الليلي"}}
 function toggleDayNight(){const dark=!document.body.classList.contains("darkMode");localStorage.setItem("alabri_display_mode",dark?"dark":"light");applyDayNight()}
 
 function setTheme(p,p2,pale){document.documentElement.style.setProperty('--p',p);document.documentElement.style.setProperty('--p2',p2||p);document.documentElement.style.setProperty('--pale',pale||p+'18');document.documentElement.style.setProperty('--pale2',(pale||'#f4edf9'));localStorage.setItem('alabri_theme',JSON.stringify([p,p2||p,pale||'#f4edf9']));const i=document.getElementById('customTheme');if(i)i.value=p}
