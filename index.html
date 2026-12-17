@@ -177,7 +177,7 @@ document.getElementById("waFloat").href="https://wa.me/"+CONFIG.whatsapp;
 
 <script>
 const STORE_KEY='alabri_ops_v1';
-const getStore=()=>{try{return JSON.parse(localStorage.getItem(STORE_KEY))||{cars:[],bookings:[],sales:[],invoices:[],contracts:[]}}catch(e){return {cars:[],bookings:[],sales:[],invoices:[],contracts:[]}}};
+const getStore=()=>{const empty={cars:[],bookings:[],sales:[],invoices:[],contracts:[],preparations:[]};try{const saved=JSON.parse(localStorage.getItem(STORE_KEY));if(!saved||typeof saved!=='object'||Array.isArray(saved))return empty;return {...empty,...saved,cars:Array.isArray(saved.cars)?saved.cars:[],bookings:Array.isArray(saved.bookings)?saved.bookings:[],sales:Array.isArray(saved.sales)?saved.sales:[],invoices:Array.isArray(saved.invoices)?saved.invoices:[],contracts:Array.isArray(saved.contracts)?saved.contracts:[],preparations:Array.isArray(saved.preparations)?saved.preparations:[]}}catch(e){return empty}};
 let ops=getStore();ops.preparations=ops.preparations||[];const saveOps=()=>localStorage.setItem(STORE_KEY,JSON.stringify(ops));
  // Keep demo cars in both the public catalog and admin inventory without duplicating existing records.
  cars.filter(c=>c.demo).forEach(c=>{if(!ops.cars.some(x=>String(x.id)==='demo-'+c.id)){ops.cars.push({id:'demo-'+c.id,name:c.name,year:c.year,price:c.price,status:'متاحة',ownership:'مملوكة للمعرض',img:c.img,km:c.km,category:c.category,demo:true})}});
