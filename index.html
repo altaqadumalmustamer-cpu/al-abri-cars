@@ -12,6 +12,23 @@
 @media(max-width:920px){.navlinks{display:none;position:absolute;top:86px;right:0;left:0;background:white;padding:18px 25px;flex-direction:column;box-shadow:0 12px 35px #30204412}.navlinks.open{display:flex}.menu{display:block}.heroGrid,.aboutGrid,.detailGrid{grid-template-columns:1fr}.heroPhoto{height:310px;grid-row:1}.cards{grid-template-columns:repeat(2,1fr)}.benefits{grid-template-columns:repeat(2,1fr)}.benefit:nth-child(2){border-left:0}.services{grid-template-columns:1fr 1fr}.contactBox{grid-template-columns:1fr}}
 @media(max-width:560px){.container{width:calc(100% - 28px)}.header{height:74px}.navlinks{top:74px}.logo{min-width:0}.logo img{width:165px;height:60px}.nav>.btn{display:none}.hero{padding:25px 0}.heroPhoto{height:230px}.hero h1{font-size:37px}.hero p{font-size:15px}.benefits{gap:14px}.benefit{border:0;font-size:12px}.section{padding:45px 0}.cards{gap:10px}.carPhoto{height:125px}.carInfo{padding:10px}.carInfo h3{font-size:14px}.meta{font-size:10px;gap:6px}.price{font-size:16px}.carInfo .btn{font-size:11px;padding:9px 5px}.sectionHead{align-items:start;flex-direction:column}.featureBand{padding:24px;display:block}.featureBand .btn{margin-top:18px}.services{grid-template-columns:1fr}.aboutGrid img{height:220px}.contactBox{padding:22px}.formGrid{grid-template-columns:1fr}.formField.full{grid-column:auto}.galleryMain{height:250px}.thumbs img{height:65px}.detailInfo,.panel{padding:18px}.filters select{flex:1}.footerRow{display:block}}
 
+
+/* Day / night viewing mode: preserve showroom brand colors */
+body.darkMode{background:#15131b;color:#eeeaf3;color-scheme:dark}
+body.darkMode .header,body.darkMode .benefits,body.darkMode .section,body.darkMode .footer,body.darkMode .detailInfo,body.darkMode .panel,body.darkMode .contactBox,body.darkMode .car,body.darkMode .filters,body.darkMode .formNote{background-color:#211d29!important;color:#eeeaf3!important;border-color:#393142!important}
+body.darkMode .hero{background:linear-gradient(110deg,#241b2d,#191620 60%,#2b2034)!important}
+body.darkMode .hero p,body.darkMode .section p,body.darkMode .carInfo p,body.darkMode .footer,body.darkMode .muted{color:#c2bacb}
+body.darkMode .hero h1,body.darkMode .section h2,body.darkMode .section h3,body.darkMode .carInfo h3,body.darkMode .benefit,body.darkMode .detailInfo h2,body.darkMode .detailInfo h3{color:#f5effb}
+body.darkMode .benefit{border-color:#393142}
+body.darkMode input,body.darkMode select,body.darkMode textarea{background:#17141e!important;color:#f5effb!important;border-color:#494052!important}
+body.darkMode .btn.outline{background:#211d29!important;color:var(--p2)!important}
+body.darkMode .themePanel{background:#211d29;color:#f5effb;border-color:#393142}
+body.darkMode .themeDock button{background:#211d29;color:#f5effb}
+body.darkMode .pill{background:#392747;color:#e6c8f5}
+body.darkMode .pageHero{background:#211d29;color:#f5effb}
+body.darkMode .carPhoto{background:#17141e}
+@media(max-width:700px){.themeDock{display:flex;flex-direction:column;align-items:flex-end;gap:8px}.themeDock button{font-size:12px;padding:10px 13px}}
+
 /* Admin workspace + customer theme controls */
 .themeDock{position:fixed;right:18px;bottom:18px;z-index:90}.themeDock button{border:0;border-radius:30px;background:#fff;color:var(--p);padding:12px 16px;box-shadow:0 5px 25px #25133425;font-weight:800;cursor:pointer}
 .themePanel{display:none;position:fixed;right:18px;bottom:72px;z-index:91;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;width:min(320px,calc(100vw - 36px));box-shadow:0 15px 45px #21132b25}.themePanel.open{display:block}.swatches{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.swatch{width:34px;height:34px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #ccc;cursor:pointer}
@@ -53,7 +70,7 @@
 <div class="page" id="page-about"><section class="pageHero"><div class="container"><h1>من نحن</h1><p>معرض العبري للسيارات – سلطنة عُمان.</p></div></section><section class="section"><div class="container aboutGrid"><img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=82" alt="واجهة معرض السيارات"><div><span class="pill">Al Abri Cars Showroom</span><h2>تجربة شراء وبيع أكثر سهولة</h2><p>نسعى إلى توفير خيارات متنوعة من السيارات الجديدة والمستعملة، مع معلومات واضحة وخدمة موثوقة تساعد العملاء في اختيار السيارة المناسبة. يمكنك تصفح المعروضات أو التواصل معنا لعرض سيارتك.</p><a class="btn" href="#cars">تصفح السيارات</a></div></div></section></div>
 <div class="page" id="page-contact"><section class="pageHero"><div class="container"><h1>تواصل معنا</h1><p>يسعدنا استقبال استفساراتك حول السيارات المعروضة أو طلبات عرض السيارات.</p></div></section><section class="section"><div class="container contactBox"><div><h2>معرض العبري للسيارات</h2><p>سلطنة عُمان</p><p>إنستغرام: @alabricars5151</p><p>أضف رقم الهاتف وعنوان المعرض بعد تأكيد البيانات الرسمية.</p></div><div><h3>تواصل مع فريق المعرض</h3><p>أرسل استفسارك وسنتواصل معك عند تفعيل نموذج الاتصال.</p><a class="btn" href="https://www.instagram.com/alabricars5151/" target="_blank">تابعنا على إنستغرام</a></div></div></section></div>
 
-<div class="themeDock" id="themeDock"><button type="button" onclick="toggleThemePanel()">🎨 ألوان الموقع</button></div>
+<div class="themeDock" id="themeDock"><button type="button" id="dayNightBtn" onclick="toggleDayNight()" aria-label="تبديل الوضع الليلي والنهاري">🌙 الوضع الليلي</button><button type="button" onclick="toggleThemePanel()">🎨 ألوان الموقع</button></div>
 <div class="themePanel" id="themePanel"><b>اختر لون الموقع</b><p style="font-size:12px;color:#777;margin:5px 0">يتغير لون الأزرار والعناصر الرئيسية مباشرة.</p><div class="swatches">
 <button class="swatch" style="background:#6b2598" aria-label="بنفسجي" onclick="setTheme('#6b2598','#8b4ab0','#f4edf9')"></button>
 <button class="swatch" style="background:#176b87" aria-label="أزرق" onclick="setTheme('#176b87','#318ca8','#eaf5f8')"></button>
@@ -137,9 +154,14 @@ let ops=getStore();ops.preparations=ops.preparations||[];const saveOps=()=>local
  cars.filter(c=>c.demo).forEach(c=>{if(!ops.cars.some(x=>String(x.id)==='demo-'+c.id)){ops.cars.push({id:'demo-'+c.id,name:c.name,year:c.year,price:c.price,status:'متاحة',ownership:'مملوكة للمعرض',img:c.img,km:c.km,category:c.category,demo:true})}});
  saveOps();const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const money=n=>Number(n||0).toLocaleString('en-US',{minimumFractionDigits:3,maximumFractionDigits:3})+' ر.ع';
 function toggleThemePanel(){document.getElementById('themePanel').classList.toggle('open')}
+
+function applyDayNight(){const dark=localStorage.getItem("alabri_display_mode")==="dark";document.body.classList.toggle("darkMode",dark);const b=document.getElementById("dayNightBtn");if(b){b.textContent=dark?"☀️ الوضع النهاري":"🌙 الوضع الليلي";b.setAttribute("aria-label",dark?"التبديل إلى الوضع النهاري":"التبديل إلى الوضع الليلي")}}
+function toggleDayNight(){const dark=!document.body.classList.contains("darkMode");localStorage.setItem("alabri_display_mode",dark?"dark":"light");applyDayNight()}
+
 function setTheme(p,p2,pale){document.documentElement.style.setProperty('--p',p);document.documentElement.style.setProperty('--p2',p2||p);document.documentElement.style.setProperty('--pale',pale||p+'18');document.documentElement.style.setProperty('--pale2',(pale||'#f4edf9'));localStorage.setItem('alabri_theme',JSON.stringify([p,p2||p,pale||'#f4edf9']));const i=document.getElementById('customTheme');if(i)i.value=p}
 function resetTheme(){localStorage.removeItem('alabri_theme');setTheme('#6b2598','#8b4ab0','#f4edf9')}
 try{const t=JSON.parse(localStorage.getItem('alabri_theme'));if(t)setTheme(...t)}catch(e){}
+applyDayNight();
 function showAdminForm(id){const f=document.getElementById(id);f.style.display=f.style.display==='none'?'grid':'none'}
 function table(headers,rows){if(!rows.length)return '<div class="adminEmpty">لا توجد سجلات بعد.</div>';return '<div class="adminTableWrap"><table class="adminTable"><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>'}
 function carById(id){return ops.cars.find(c=>String(c.id)===String(id))}
